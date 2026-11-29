@@ -8,7 +8,10 @@ include 'includes/header.php';
 $nombre = $_GET['nombre'] ?? 'Agente anónimo';
 $dificultad = $_GET['dificultad'] ?? 'Fácil';
 $protagonista = $_GET['protagonista'] ?? '';
-$comentario= $_GET['comentario'] ?? '';
+$comentario = $_GET['comentario'] ?? '';
+if (!is_string($comentario) || strlen($comentario) > 250) {
+    $comentario = '';
+}
 
 // Filtrar misiones según la dificultad seleccionada
 $misionesFiltradas = filtrarPorDificultad($misiones, $dificultad);
@@ -37,7 +40,7 @@ $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
 <?php if (count($misionesFiltradas) > 0): ?>
     <?php foreach ($misionesFiltradas as $mision): ?>
         
-            // Cambio en Generar estrellas según dificultad
+            <!-- Cambio en generar estrellas según dificultad -->
             <p>Dificultad: <?php echo generarEstrellas($mision['dificultad']); ?></p>
     
         <div class="card">
@@ -66,7 +69,7 @@ $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
 
 <?php $misionMasCara = obtenerMisionMasCara($misiones); ?>
 
-<h3>🏆 Misión más cara</h3
+<h3>🏆 Misión más cara</h3>
 
 <?php if ($misionMasCara !== null): ?>
     <div class="card">
