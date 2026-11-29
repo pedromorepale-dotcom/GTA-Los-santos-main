@@ -39,13 +39,22 @@ function saludarAgente(string $nombre): string {
 }
 function generarEstrellas($dificultad) {
     $estrellas = 1;
-    if ($dificultad === 'Media') $estrellas = 2;
-    if ($dificultad === 'Difícil') $estrellas = 3;
+
+    if ($dificultad === 'Media') {
+        $estrellas = 2;
+    }
+
+    if ($dificultad === 'Difícil') {
+        $estrellas = 3;
+    }
+
     $resultado = '';
+
     for ($i = 0; $i < $estrellas; $i++) {
         $resultado .= '⭐';
-        return $resultado;
     }
+
+    return $resultado;
 }
 function obtenerMisionMasCara($misiones) {
     $masCara = null;

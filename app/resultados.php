@@ -36,18 +36,10 @@ $totalRecompensa = calcularRecompensaTotal($misionesFiltradas);
 
 <?php if (count($misionesFiltradas) > 0): ?>
     <?php foreach ($misionesFiltradas as $mision): ?>
-        <?php
-            // Generar estrellas según dificultad
-                $estrellas = 1;
-                    if ($mision['dificultad'] === 'Media') $estrellas = 2;
-                    if ($mision['dificultad'] === 'Difícil') $estrellas = 3;
-
-                    echo "<p>Dificultad: ";
-                    for ($i = 0; $i < $estrellas; $i++) {
-                    echo "⭐";
-                    }
-                    echo "</p>";
-        ?>
+        
+            // Cambio en Generar estrellas según dificultad
+            <p>Dificultad: <?php echo generarEstrellas($mision['dificultad']); ?></p>
+    
         <div class="card">
             <h4><?php echo htmlspecialchars($mision['nombre']); ?></h4>
             <p><?php echo htmlspecialchars($mision['descripcion']); ?></p>
