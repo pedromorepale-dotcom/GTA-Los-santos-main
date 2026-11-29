@@ -2,7 +2,7 @@
 
 ## Enlace al repositorio de GitHub
 
-[Repositorio de la práctica](PON_AQUI_EL_ENLACE_DE_TU_REPOSITORIO)
+Repositorio Github Pedro Moreno (https://github.com/pedromorepale-dotcom/GTA-Los-santos-main)
 
 ## Resumen de la práctica
 
